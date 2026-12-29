@@ -1,49 +1,41 @@
 # Diksha — Advanced Java Project
 
-A beverage package compliance screening project, branded for Diksha.
+Diksha is a beverage package declaration screening prototype. It lets a user upload or capture a can label, reads visible text with browser OCR, extracts key declarations, applies a small explainable rule set, and prepares a printable evidence report.
 
-The current runnable demo uses HTML, CSS and browser JavaScript, with an optional Node.js API in `server.mjs`. It does not yet include a Java Servlet/JSP backend. Keep that distinction clear in the report and viva unless the Java backend is added.
+## Get the complete project
 
-## What it does
+Download and extract [Diksha-Advanced-Java-Project-Full.zip](./Diksha-Advanced-Java-Project-Full.zip). The archive contains the complete structured source tree, Java Servlet module, browser assets, and documentation. The top-level files in this GitHub repository also include the report and viva documents for quick viewing.
 
-1. Captures or uploads a beverage label photo.
-2. Reads text in the browser with OCR. Tesseract.js loads from its public CDN on the first image scan.
-3. Extracts package declarations and applies the beverage rule set.
-4. Shows PASS, FAIL or REVIEW with evidence, then creates a printable report.
+- [Project report](./Project-Report.md)
+- [Run guide](./RUN-GUIDE.md)
+- [Viva guide and questions](./Viva-Guide.md)
+- [Reusable report prompt](./Report-Prompt.md)
 
-## Run it
+## Fast local demo
 
-Open PowerShell in this folder and run:
+After extracting the archive, open PowerShell in the extracted project folder and run:
 
-    & 'C:\Users\acer\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' .\server.mjs
+```powershell
+node .\server.mjs
+```
 
-Then open http://127.0.0.1:4173.
+Open `http://127.0.0.1:4173`, choose **Use demo can**, then select **Extract & assess**. Browser OCR uses Tesseract.js from a CDN on a real image scan. If OCR misses text, paste the visible words into the label-text box.
 
-## Try the demo
+The live preview is available at [chalk-juniper-brook.pagey.site](https://chalk-juniper-brook.pagey.site/).
 
-Choose **Use demo can**, then **Extract & assess**. For a real package check, photograph the physical can's back or side so MRP, dates, maker details and consumer-care details are visible. If OCR struggles, paste the readable text into the fallback box.
+The GitHub Pages URL for this repository is [Annoyen.github.io/Diksha-Advanced-Java-Project](https://annoyen.github.io/Diksha-Advanced-Java-Project/) after the Pages workflow completes.
 
-## Beverage reference library
+## Java backend
 
-- **Coca-Cola Original:** India can formats, nutrition, ingredients and caffeine reference data.
-- **Monster Energy Zero Ultra (White Monster):** flavour, energy, total-sugar and caffeine reference data, plus the project pack references: 300 ml / MRP Rs. 125 and 500 ml / MRP Rs. 300.
+The complete archive includes `java-backend/`, a Java 17 Jakarta Servlet WAR application with `POST /api/analyze` and `GET /api/health`. Copy the archive's `public/` files into the Servlet webapp, build with Maven, and deploy the WAR to Tomcat 10.1 or later. The Java API uses the same request and response contract as the optional Node demo server.
 
-These profiles are reference data, not compliance verdicts. Check the physical package for net quantity, MRP, tax wording, maker/importer, dates, consumer-care details and country of origin where relevant.
+## Beverage reference data
 
-## Package declaration editor
+- Coca-Cola Original has an India reference profile for product facts and pack sizes.
+- Monster Energy Zero Ultra (White Monster) has project-provided references for 300 ml / Rs. 125 and 500 ml / Rs. 300. Confirm exact values on the physical can before using them as evidence.
 
-For Monster White, selecting a pack loads reference values:
+Sources: [Coca-Cola India](https://www.coca-cola.com/in/en/brands/coca-cola/products-coca-cola) · [Monster Energy India](https://www.monsterenergy.com/en-in/energy-drinks/monster-ultra/zero-ultra/).
 
-- 300 ml / MRP Rs. 125 / calculated reference Rs. 0.42 per ml
-- 500 ml / MRP Rs. 300 / calculated reference Rs. 0.60 per ml
+## Scope and limitations
 
-Confirm the printed quantity and MRP on the actual can, then copy the manufacturer/packer, address, packing date, best-before, and consumer-care details. The calculated unit sale price is a suggestion; the rules check that the declaration appears in the package text.
-
-## Product references
-
-- https://www.coca-cola.com/in/en/brands/coca-cola/products-coca-cola
-- https://www.monsterenergy.com/en-in/energy-drinks/monster-ultra/zero-ultra/
-
-The API has no UI-specific state. A mobile app can call the same POST /api/analyze endpoint with OCR text plus package context.
-
-Diksha is an educational screening aid, not an official enforcement decision or legal opinion.
+The prototype checks text detection and produces educational screening results. OCR can miss, misread, or join label text. Reference product facts do not prove what is printed on a particular package. The software does not authenticate a product, validate every current legal requirement, or replace a physical inspection and qualified legal review. See the report's references for the source material used to shape the demo rules.
