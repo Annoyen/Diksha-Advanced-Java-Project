@@ -20,7 +20,7 @@ function renderBeverageLibrary() {
     const variants = (profile.variants || []).map((variant) => `<span><b>${escapeHTML(variant.pack)}</b><em>${escapeHTML(variant.mrp)}</em></span>`).join("");
     const variantSection = variants ? `<section class="pack-reference"><p>Pack reference</p><div>${variants}</div><small>${escapeHTML(profile.variantNote || "Confirm pack-specific values from the scan.")}</small></section>` : "";
     return `<article class="profile-card ${profile.accent}">
-      <div class="profile-top"><span class="profile-can" aria-hidden="true"><i></i></span><div><p>${escapeHTML(profile.brand)}</p><h3>${escapeHTML(profile.name)}</h3><small>${escapeHTML(profile.category)}</small></div></div>
+      <div class="profile-top"><div class="profile-photo-frame"><img class="profile-photo" src="${escapeHTML(profile.imageUrl || "")}" alt="${escapeHTML(profile.imageAlt || profile.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true; this.parentElement.classList.add('photo-unavailable')"><span class="profile-photo-fallback" aria-hidden="true"><i></i></span></div><div><p>${escapeHTML(profile.brand)}</p><h3>${escapeHTML(profile.name)}</h3><small>${escapeHTML(profile.category)}</small></div></div>
       <p class="reference-label">${escapeHTML(profile.label)}</p>
       <ul>${facts}</ul>
       ${variantSection}
