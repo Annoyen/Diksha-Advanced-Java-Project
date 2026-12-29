@@ -212,7 +212,7 @@ dropzone.addEventListener("drop", (event) => showFile(event.dataTransfer.files[0
 $("#demoButton").addEventListener("click", async () => {
   manualText.value = demoText;
   try {
-    const response = await fetch("/demo-can.svg");
+    const response = await fetch("demo-can.svg");
     const blob = await response.blob();
     showFile(new File([blob], "smartpack-demo-can.svg", {type:"image/svg+xml"}), true);
   } catch { setReady(); }
@@ -254,7 +254,7 @@ analyzeButton.addEventListener("click", async () => {
     const context = {category:"canned_beverage",packageKind:$("#packageKind").value,imported:$("#imported").checked,confidence:ocr.confidence};
     let result;
     try {
-      const response = await fetch("/api/analyze", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ocrText:ocr.text,context})});
+      const response = await fetch("api/analyze", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ocrText:ocr.text,context})});
       if (!response.ok) throw new Error("The hosted rule API is unavailable.");
       result = await response.json();
     } catch (apiError) {
