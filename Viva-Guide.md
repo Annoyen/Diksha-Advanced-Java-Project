@@ -142,3 +142,101 @@ Add a correction screen for extracted fields, crop and image enhancement, more O
 - How do you run the Java WAR with Maven and Tomcat?
 
 Answer in your own words and be clear that the project is a prototype.
+
+## Swing desktop catalog: viva explanation
+
+### Short explanation to say
+
+“I added a standalone Swing desktop catalog for Coca-Cola Original and Monster Energy Zero Ultra, also called White Monster. The browser demo stays on GitHub Pages because a normal browser cannot execute a Swing desktop interface. The live site links to a downloadable executable JAR. In the Swing app, the user searches/selects a product, sees its product image and India reference facts, and chooses a pack to read its quantity and price reference.”
+
+### Swing screen structure
+
+- `DikshaSwingApp` extends `JFrame` and builds the main desktop window.
+- A `JPanel` header shows the project title and application scope.
+- `JSplitPane` separates the searchable product list from the product detail area.
+- `JTextField` filters the two product profiles by brand or name.
+- `JComboBox<Pack>` selects a pack reference and displays its quantity and MRP note.
+- `JPanel` rows show nutrition, ingredients, caffeine, pack formats and source notes.
+- `JButton` opens the official product source in the system browser.
+- `ProductPhoto` loads the official product image. It draws a simple fallback pack illustration if the image host is unavailable.
+- `SwingWorker` loads images away from Swing’s event-dispatch thread so the window stays responsive.
+
+### Swing data flow
+
+```text
+App starts -> load Coca-Cola and White Monster records
+           -> build product list and details panel
+Search text -> filter product buttons
+Select product -> update title, facts, pack list and product image
+Select pack -> show quantity and MRP reference
+Open source -> launch official product page in browser
+```
+
+### Product data to explain
+
+- **Coca-Cola Original:** The Coca-Cola India page lists can, glass bottle and PET sizes. Its published nutrition facts include 44 kcal, 10.9 g carbohydrate and 10.6 g sugars per 100 ml. The ingredients and caffeine statement are also shown in the app. The ₹40 figure for a 750 ml PET is marked as a retailer-listed reference, not a universal MRP.
+- **White Monster / Zero Ultra:** The Monster India page lists a light citrus/lemon profile, 9 kcal, 0 g total sugars and 105 mg caffeine. The 300 ml / ₹125 and 500 ml / ₹300 values came from the project owner and are labelled project references.
+- **Important:** Market prices and package declarations vary. The MRP and net quantity printed on the physical package must be checked before an assessment. A product profile is reference data, not evidence from a package scan.
+
+### How the desktop JAR is made
+
+The Swing source is in `swing-app/src/main/java/org/diksha/swing/DikshaSwingApp.java`. The `swing-app/pom.xml` uses Java 17 and places `org.diksha.swing.DikshaSwingApp` in the JAR manifest as the main class. Build and run it with:
+
+```powershell
+Set-Location .\swing-app
+mvn package
+java -jar .\target\Diksha-Swing-Catalog.jar
+```
+
+The prebuilt JAR is also linked from the GitHub Pages home page. The JAR needs Java 17 or later. Product photos load from brand websites, so the desktop app needs internet for those photos; its built-in fallback illustration still appears if loading fails.
+
+### Additional Swing viva questions
+
+#### 21. Why did you use Swing?
+
+Swing is a Java GUI toolkit included with the JDK. It lets me demonstrate Java desktop programming with windows, panels, controls and event handling in the Advanced Java project.
+
+#### 22. What does `JFrame` do?
+
+`JFrame` is the top-level application window. `DikshaSwingApp` extends it and sets the title, size, close behaviour and content layout.
+
+#### 23. What does `JSplitPane` do?
+
+It divides the window into two resizable areas. Diksha uses one side for product search and selection and the other for product details.
+
+#### 24. How does product search work?
+
+The `JTextField` document listener reads each change and rebuilds the product buttons using a case-insensitive match on the brand and product name.
+
+#### 25. Why use `SwingWorker` for images?
+
+Network image loading can take time. `SwingWorker` loads the image in a background thread and updates the Swing component when loading finishes, keeping the interface responsive.
+
+#### 26. What happens if an image host is unavailable?
+
+The `ProductPhoto` component catches the loading failure and paints a simple can illustration, so product details remain available.
+
+#### 27. How is the Swing JAR executable?
+
+The JAR manifest names `org.diksha.swing.DikshaSwingApp` as `Main-Class`. With Java 17 or later installed, `java -jar Diksha-Swing-Catalog.jar` launches its `main` method.
+
+#### 28. Why can’t GitHub Pages run the Swing window directly?
+
+GitHub Pages serves browser files. Swing runs as a Java desktop application on a computer, so the live page links to the desktop JAR while also showing the web catalog in the browser.
+
+#### 29. Where do the product facts come from?
+
+Coca-Cola and Monster nutrition/product facts link to their official India pages. Coca-Cola’s 750 ml MRP reference comes from a retailer listing. White Monster’s two quantity/MRP pairs were provided for this project. The app labels the origin of these values and asks the user to confirm the actual pack.
+
+#### 30. What should be added next?
+
+A local product data file, more India products, verified package photos, multilingual product details and an image-based barcode or OCR workflow could be added. Any expanded catalog should keep source links and distinguish official facts from user-entered or retailer references.
+
+## Updated demo flow for viva
+
+1. Open the live GitHub Pages site and point out the beverage cards and official product images.
+2. Show Coca-Cola sizes/nutrition and the White Monster pack selector.
+3. Explain which values are official, retailer-listed, or project-provided.
+4. Click the Swing download link and explain that the desktop JAR needs Java 17+.
+5. Run the JAR and demonstrate search, pack selection, product facts and official source links.
+6. Return to the browser scan demo, run **Use demo can**, then **Extract & assess**, and show the evidence report.

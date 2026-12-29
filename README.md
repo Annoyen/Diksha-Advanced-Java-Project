@@ -25,6 +25,16 @@ The live preview is available at [chalk-juniper-brook.pagey.site](https://chalk-
 
 The GitHub Pages URL for this repository is [Annoyen.github.io/Diksha-Advanced-Java-Project](https://annoyen.github.io/Diksha-Advanced-Java-Project/) after the Pages workflow completes.
 
+## Swing desktop catalog
+
+The live page includes a download for the standalone Java Swing catalog. It presents product images and India reference information for Coca-Cola Original and Monster Energy Zero Ultra (White Monster). Use Java 17 or later to run the downloaded JAR:
+
+```powershell
+java -jar .\Diksha-Swing-Catalog.jar
+```
+
+The browser and Swing catalogs include official product facts and project pack references. Confirm MRP, quantity and declarations on the physical package before using them for a scan. Swing product images load from the official brand pages and need an internet connection.
+
 ## Java backend
 
 The complete archive includes `java-backend/`, a Java 17 Jakarta Servlet WAR application with `POST /api/analyze` and `GET /api/health`. Copy the archive's `public/` files into the Servlet webapp, build with Maven, and deploy the WAR to Tomcat 10.1 or later. The Java API uses the same request and response contract as the optional Node demo server.
