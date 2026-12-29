@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071d35">
+  <title>Diksha | Advanced Java Project</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/library.css">
+  <link rel="stylesheet" href="/pack-reference.css">
+  <link rel="stylesheet" href="/editor.css">
+  <link rel="stylesheet" href="/confirmation.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <a class="brand" href="/" aria-label="Diksha home"><span class="mark"><i></i><i></i><i></i></span>Diksha</a>
+      <section class="hero-copy">
+        <p class="eyebrow">Advanced Java Project · Legal Metrology screening</p>
+        <h1>Scan a can.<br><em>Know what’s missing.</em></h1>
+        <p>Upload or capture a beverage label. Diksha reads the declarations, applies a focused LMPC rule set, and builds an evidence-led report.</p>
+      </section>
+      <p class="engine"><b></b> Java rule engine <small>LMPC Rules, 2011 · Beverage project</small></p>
+    </header>
+
+    <section class="workspace">
+      <section class="panel scan-panel">
+        <div class="heading">
+          <div><p class="eyebrow">01 · Label capture</p><h2>Start a package scan</h2></div>
+          <button id="demoButton" class="link-button" type="button">Use demo can</button>
+        </div>
+        <label id="dropzone" class="dropzone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/*" capture="environment">
+          <img id="imagePreview" alt="Selected label preview" hidden>
+          <div id="dropzoneEmpty" class="upload-copy"><strong>↥</strong><b>Drop a clear label photo here</b><span>or choose a photo / use your camera</span><small>JPG, PNG or WEBP</small></div>
+          <span id="replacePhoto" class="replace" hidden>Choose another photo</span>
+        </label>
+        <div class="context">
+          <label><span>Package type</span><select id="packageKind"><option value="single">Single beverage can</option><option value="multi-piece">Multi-piece / group package</option><option value="combination">Combination package</option></select></label>
+          <label class="checkbox"><input id="imported" type="checkbox"><span>Imported product</span></label>
+        </div>
+        <label class="fallback" for="manualText">Label text <small>(optional fallback)</small><textarea id="manualText" rows="4" placeholder="If the scan is hard to read, paste any visible label text here. Diksha will still run the rule checks."></textarea></label>
+        <div class="actions"><button id="analyzeButton" class="primary" type="button" disabled><span>Extract & assess</span><b>→</b></button><p id="scanHint">Add a label photo or paste visible package text.</p></div>
+      </section>
+
+      <section class="panel result-panel" aria-live="polite">
+        <div id="emptyResult" class="empty"><span class="rings"><i></i><i></i><i></i></span><p class="eyebrow">02 · Compliance decision</p><h2>Your scan result will appear here.</h2><p>We only flag a declaration as missing when the scan is clear enough to support the decision.</p></div>
+        <div id="activeResult" hidden></div>
+      </section>
+    </section>
+
+    <section class="library" aria-labelledby="libraryTitle">
+      <div class="library-title">
+        <div><p class="eyebrow">Beverage intelligence library</p><h2 id="libraryTitle">Recognise the product. Read the real label.</h2></div>
+        <p>Official reference facts support faster product identification. Diksha still requires the actual package panel for MRP, dates, maker details and compliance evidence.</p>
+      </div>
+      <div id="beverageLibrary" class="profile-grid"></div>
+    </section>
+
+    <section class="declaration-editor" id="declarationEditor" aria-labelledby="editorTitle">
+      <div class="editor-title">
+        <div><p class="eyebrow">Package declaration editor</p><h2 id="editorTitle">Complete the details visible on the can.</h2></div>
+        <p>Use this only to transcribe the physical package. Diksha calculates a unit-price reference, then adds the declarations to the assessment.</p>
+      </div>
+      <form id="declarationForm" novalidate>
+        <div class="editor-grid profile-row">
+          <label>Product profile<select id="editorProfile"><option value="">Choose a beverage profile</option></select></label>
+          <label>Physical pack<select id="editorVariant" disabled><option value="">Choose a pack</option></select></label>
+          <aside id="variantInsight" class="variant-insight" aria-live="polite">Choose a product and physical pack to load available reference values.</aside>
+        </div>
+        <div class="editor-grid">
+          <label>Net quantity<input id="editorQuantity" type="text" placeholder="Example: 300 ml"></label>
+          <label>MRP in rupees<input id="editorMrp" type="number" min="0" step="0.01" placeholder="Example: 125.00"></label>
+          <label class="tax-check"><input id="editorTax" type="checkbox"><span>The printed MRP says “inclusive of all taxes”</span></label>
+          <label>Unit sale price<input id="editorUnitPrice" type="text" placeholder="Calculated when quantity and MRP are entered"></label>
+        </div>
+        <div class="editor-grid editor-grid-wide">
+          <label>Manufacturer / packer / importer name<input id="editorMaker" type="text" placeholder="Copy exactly as printed"></label>
+          <label>Complete address<input id="editorAddress" type="text" placeholder="Copy the printed address"></label>
+          <label>Month / year of manufacture or packing<input id="editorDate" type="text" placeholder="Example: Mfd: 08/2026"></label>
+          <label>Best-before / use-by text<input id="editorBestBefore" type="text" placeholder="Copy exactly as printed"></label>
+          <label>Consumer-care phone<input id="editorPhone" type="tel" placeholder="Example: 1800 123 4567"></label>
+          <label>Consumer-care email <small>(if printed)</small><input id="editorEmail" type="email" placeholder="Example: care@example.com"></label>
+          <label>Country of origin <small>(if imported)</small><input id="editorCountry" type="text" placeholder="Example: Made in …"></label>
+        </div>
+        <div class="editor-actions"><label class="pack-confirm"><input id="editorPackConfirmed" type="checkbox"><span>I confirmed the selected pack’s quantity and MRP on the physical can.</span></label><button id="applyDeclarations" type="submit">Add declarations to assessment <span aria-hidden="true">→</span></button><p id="editorStatus">Select a product, then copy the remaining details from the can.</p></div>
+      </form>
+    </section>
+
+    <section class="steps">
+      <p class="eyebrow">How the MVP works</p>
+      <div><article><span>01</span><b>Read</b><p>Browser OCR reads the label image.</p></article><article><span>02</span><b>Extract</b><p>The API identifies key declarations.</p></article><article><span>03</span><b>Assess</b><p>Rules return PASS, FAIL or REVIEW.</p></article><article><span>04</span><b>Report</b><p>Evidence is ready for inspection.</p></article></div>
+    </section>
+  </main>
+
+  <template id="resultTemplate">
+    <div class="result-head"><div><p class="eyebrow">02 · Compliance decision</p><h2 id="resultTitle">Scan complete</h2><p id="resultSubline"></p></div><div class="status-side"><span id="statusPill"></span><small id="resultScore"></small></div></div>
+    <section class="quality"><div><span>Scan confidence</span><b id="confidenceText"></b></div><i><em id="confidenceFill"></em></i></section>
+    <section id="summaryGrid" class="summary"></section>
+    <div class="heading findings-heading"><div><p class="eyebrow">Evidence-led checklist</p><h3>Declaration checks</h3></div><button id="reportButton" class="report-button" type="button">Generate report ↗</button></div>
+    <section id="findings" class="findings"></section>
+    <p class="disclaimer">Diksha is a prototype screening aid. Final enforcement decisions require qualified legal-metrology review and a package inspection.</p>
+  </template>
+  <script src="/beverages.js"></script>
+  <script src="/rule-engine.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
